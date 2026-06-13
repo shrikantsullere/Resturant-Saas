@@ -33,7 +33,8 @@ import {
   Compass,
   ClipboardCheck,
   Package,
-  CreditCard
+  CreditCard,
+  Building2
 } from 'lucide-react';
 import { useAuth, roles } from '@/context/AuthContext';
 import { useNotifications } from '@/context/NotificationContext';
@@ -86,6 +87,16 @@ const MainLayout = ({ children }) => {
   };
 
   const menuItems = [
+    // Superadmin Specific Items
+    { name: 'Dashboard', icon: LayoutDashboard, path: '/superadmin/dashboard', roles: [roles.SUPERADMIN] },
+    { name: 'Restaurants', icon: Building2, path: '/superadmin/restaurants', roles: [roles.SUPERADMIN] },
+    { name: 'Subscriptions', icon: CreditCard, path: '/superadmin/subscriptions', roles: [roles.SUPERADMIN] },
+    { name: 'Billing', icon: Receipt, path: '/superadmin/billing', roles: [roles.SUPERADMIN] },
+    { name: 'Users', icon: Users, path: '/superadmin/users', roles: [roles.SUPERADMIN] },
+    { name: 'Reports', icon: BarChart3, path: '/superadmin/reports', roles: [roles.SUPERADMIN] },
+    { name: 'Support', icon: HelpCircle, path: '/superadmin/support', roles: [roles.SUPERADMIN] },
+    { name: 'Settings', icon: Settings, path: '/superadmin/settings', roles: [roles.SUPERADMIN] },
+
     { name: 'Dashboard', icon: LayoutDashboard, path: getRoleModulePath('dashboard'), roles: [roles.ADMIN, roles.MANAGER, roles.CHEF, roles.WAITER, roles.CASHIER] },
     { name: 'Tables', icon: Table2, path: getRoleModulePath('tables'), roles: [roles.ADMIN, roles.MANAGER, roles.WAITER] },
     { name: 'POS', icon: Calculator, path: getRoleModulePath('pos'), roles: [roles.ADMIN, roles.MANAGER, roles.WAITER, roles.CASHIER] },
@@ -194,13 +205,7 @@ const MainLayout = ({ children }) => {
           </button>
         </div>
 
-        {/* Toggle Button (Hidden on Mobile) */}
-        <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-4 top-10 w-8 h-8 bg-surface border border-border rounded-full hidden md:flex items-center justify-center text-text-secondary hover:text-primary shadow-xl z-30"
-        >
-          {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-        </button>
+
       </aside>
 
       {/* Mobile Overlay */}

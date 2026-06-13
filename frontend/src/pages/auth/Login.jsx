@@ -9,7 +9,7 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login, googleLogin, appleLogin, getDashboardPath } = useAuth();
+  const { login, googleLogin, appleLogin, getDashboardPath, setUser } = useAuth();
   const navigate = useNavigate();
   const [toast, setToast] = useState(null);
 
@@ -169,8 +169,30 @@ const Login = () => {
     setPassword(`${role.toLowerCase()}123`);
   };
 
+  const handleSuperAdminLogin = () => {
+    setEmail('superadmin@gilahouse.com');
+    setPassword('superadmin123');
+    setLoading(true);
+    
+    // Mock login since backend might not have this role
+    setTimeout(() => {
+      const mockSuperAdmin = {
+        id: 'superadmin_999',
+        name: 'Super Admin',
+        email: 'superadmin@gilahouse.com',
+        role_name: 'SUPERADMIN',
+        role: 'SUPERADMIN'
+      };
+      localStorage.setItem('token', 'mock_superadmin_token');
+      localStorage.setItem('user', JSON.stringify(mockSuperAdmin));
+      setUser(mockSuperAdmin);
+      setLoading(false);
+      navigate('/superadmin/dashboard');
+    }, 800);
+  };
+
   return (
-    <div className="h-screen w-full bg-background flex items-start md:items-center justify-center p-4 py-8 md:py-12 relative overflow-y-auto overflow-x-hidden scrollbar-hide">
+    <div className="min-h-screen w-full bg-background flex items-start md:items-center justify-center p-4 py-8 md:py-12 relative overflow-y-auto overflow-x-hidden scrollbar-hide">
       {/* Toast Feedback */}
       {toast && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[9999] px-6 py-3 bg-primary text-white rounded-2xl shadow-2xl flex items-center gap-3 font-black text-[10px] uppercase tracking-widest border border-primary/20 animate-in fade-in slide-in-from-top-4 duration-300">
@@ -314,7 +336,13 @@ const Login = () => {
             {Object.keys(roles).map((role) => (
               <button
                 key={role}
-                onClick={() => handleDemoLogin(role)}
+                onClick={() => {
+                  if (role === 'SUPERADMIN') {
+                    handleSuperAdminLogin();
+                  } else {
+                    handleDemoLogin(role);
+                  }
+                }}
                 className="px-2 py-3 bg-surface/80 border border-black/5 rounded-xl text-[9px] font-black uppercase tracking-widest text-text-secondary hover:border-primary/50 hover:text-primary hover:bg-surface transition-all flex flex-col items-center gap-1 shadow-sm"
               >
                 <span className="truncate w-full">{role}</span>

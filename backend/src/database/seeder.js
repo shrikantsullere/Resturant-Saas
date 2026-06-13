@@ -7,6 +7,7 @@ const seed = async () => {
 
     // 1. Roles
     const roles = [
+      ['superadmin', 'Global Platform Administrator'],
       ['admin', 'Full System Access'],
       ['manager', 'Operational Control'],
       ['waiter', 'Order Handling'],
@@ -23,6 +24,7 @@ const seed = async () => {
     }
     console.log('Roles seeded.');
 
+    const superadminHash = await bcrypt.hash('Superadmin@123', 10);
     const passwordHash = await bcrypt.hash('Admin@123', 10);
     const managerHash = await bcrypt.hash('Manager@123', 10);
     const waiterHash = await bcrypt.hash('Waiter@123', 10);
@@ -31,12 +33,13 @@ const seed = async () => {
     const customerHash = await bcrypt.hash('Customer@123', 10);
 
     const users = [
-      ['System Admin', 'admin@gilahouse.com', passwordHash, 1],
-      ['Kitchen Manager', 'manager@gilahouse.com', managerHash, 2],
-      ['Service Waiter', 'waiter@gilahouse.com', waiterHash, 3],
-      ['Head Chef', 'chef@gilahouse.com', chefHash, 4],
-      ['Billing Cashier', 'cashier@gilahouse.com', cashierHash, 5],
-      ['Guest Customer', 'customer@gilahouse.com', customerHash, 6]
+      ['Super Admin', 'superadmin@kiaanpos.com', superadminHash, 1],
+      ['System Admin', 'admin@gilahouse.com', passwordHash, 2],
+      ['Kitchen Manager', 'manager@gilahouse.com', managerHash, 3],
+      ['Service Waiter', 'waiter@gilahouse.com', waiterHash, 4],
+      ['Head Chef', 'chef@gilahouse.com', chefHash, 5],
+      ['Billing Cashier', 'cashier@gilahouse.com', cashierHash, 6],
+      ['Guest Customer', 'customer@gilahouse.com', customerHash, 7]
     ];
 
     for (const user of users) {

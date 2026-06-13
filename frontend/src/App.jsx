@@ -9,6 +9,7 @@ import { CommunicationProvider } from '@/context/CommunicationContext';
 import { NotificationProvider } from '@/context/NotificationContext';
 import { ToastProvider } from '@/context/ToastContext';
 import MainLayout from '@/layouts/MainLayout';
+import SuperAdminLayout from '@/superadmin/layouts/SuperAdminLayout';
 import ScrollToTop from '@/components/common/ScrollToTop';
 
 
@@ -28,6 +29,16 @@ import ChatReception from './pages/website/ChatReception';
 
 // Auth
 import Login from './pages/auth/Login';
+
+// Super Admin
+import SuperAdminDashboard from './superadmin/pages/Dashboard';
+import SuperAdminRestaurants from './superadmin/pages/Restaurants';
+import SuperAdminSubscriptions from './superadmin/pages/Subscriptions';
+import SuperAdminUsers from './superadmin/pages/Users';
+import SuperAdminBilling from './superadmin/pages/Billing';
+import SuperAdminReports from './superadmin/pages/Reports';
+import SuperAdminSettings from './superadmin/pages/Settings';
+import SuperAdminSupport from './superadmin/pages/Support';
 
 // Dashboard - Admin
 import Dashboard from './pages/dashboard/admin/Dashboard';
@@ -183,6 +194,48 @@ function App() {
                       <Route path="/qr-manager" element={<ModuleRedirect module="qr-manager" />} />
                       <Route path="/notifications" element={<ModuleRedirect module="notifications" />} />
                       <Route path="/settings" element={<ModuleRedirect module="settings" />} />
+
+                      {/* Super Admin Routes */}
+                      <Route path="/superadmin/dashboard" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminDashboard /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
+                      <Route path="/superadmin/restaurants" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminRestaurants /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
+                      <Route path="/superadmin/subscriptions" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminSubscriptions /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
+                      <Route path="/superadmin/billing" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminBilling /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
+                      <Route path="/superadmin/users" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminUsers /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
+                      <Route path="/superadmin/reports" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminReports /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
+                      <Route path="/superadmin/settings" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminSettings /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
+                      <Route path="/superadmin/support" element={
+                        <ProtectedRoute allowedRoles={[roles.SUPERADMIN]}>
+                          <SuperAdminLayout><SuperAdminSupport /></SuperAdminLayout>
+                        </ProtectedRoute>
+                      } />
 
                       {/* Role-Specific Module Routes */}
                       <Route path="/:role/dashboard" element={

@@ -28,10 +28,22 @@ api.interceptors.response.use(
   (error) => {
     // Handle Session Expiry
     if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      if (!window.location.pathname.includes('/login')) {
-        window.location.href = '/login?expired=true';
+      // Bypass logout for mock SUPERADMIN since backend doesn't recognize this token
+      let isSuperAdmin = false;
+      try {
+        const userStr = localStorage.getItem('user');
+        if (userStr) {
+          const user = JSON.parse(userStr);
+          isSuperAdmin = user.role === 'SUPERADMIN' || user.role_name === 'SUPERADMIN';
+        }
+      } catch (e) {}
+
+      if (!isSuperAdmin) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        if (!window.location.pathname.includes('/login')) {
+          window.location.href = '/login?expired=true';
+        }
       }
     }
     

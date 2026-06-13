@@ -5,6 +5,7 @@ import socketService from '@/sockets/socket.service';
 const AuthContext = createContext();
 
 export const roles = {
+  SUPERADMIN: 'SUPERADMIN',
   ADMIN: 'ADMIN',
   MANAGER: 'MANAGER',
   WAITER: 'WAITER',
@@ -110,6 +111,7 @@ export const AuthProvider = ({ children }) => {
   const getDashboardPath = useCallback((roleName) => {
     const role = roleName?.toLowerCase().trim();
     const paths = {
+      superadmin: '/superadmin/dashboard',
       admin: '/admin/dashboard',
       manager: '/manager/dashboard',
       waiter: '/waiter/dashboard',
